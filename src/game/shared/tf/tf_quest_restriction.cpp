@@ -382,7 +382,10 @@ bool CTFQuestCondition::IsValidForPlayer( const CTFPlayer *pOwner, InvalidReason
 			pRoot = pRoot->GetParent();
 
 		// Can only do quests on Valve servers
-		IsValidServerForQuests( steamIDOwner, invalidReasons, pRoot->m_bAllowsMvM );
+		if ( !BIsLocalQuest() )
+		{
+			IsValidServerForQuests( steamIDOwner, invalidReasons, pRoot->m_bAllowsMvM );
+		}
 	}
 
 	return true;
